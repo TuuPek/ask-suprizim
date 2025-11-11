@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Barışalım mı? 💗</title>
+<style>
+  html,body {
+    height:100%; margin:0; overflow:hidden;
+    background:linear-gradient(180deg,#ffeef7,#fff9f9);
+    font-family:'Poppins',sans-serif;
+  }
+
+  .container {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.1);
+    padding:40px 30px;
+    width:320px;
+    transition:all .5s ease;
+    z-index:10;
+  }
+
+  h1 { font-size:22px; color:#333; margin-bottom:20px; transition:.4s; }
+  .buttons { display:flex; justify-content:center; gap:14px; transition:.3s; }
+
+  button {
+    padding:12px 18px; border:none; border-radius:10px;
+    font-size:16px; cursor:pointer;
+    transition:transform .3s, all .4s;
+  }
+  #yes {
+    background:linear-gradient(90deg,#ff8fb1,#ff5b9a);
+    color:white; font-weight:600;
+    z-index:15;
+    position:relative;
+  }
+  #no { background:#eee; color:#333; }
+
+  #topText {
+    display:none;
+    position:fixed;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:26px;
+    color:#ff5b9a;
+    font-weight:600;
+    text-shadow:0 0 8px rgba(255,91,154,0.3);
+    z-index:25;
+    animation:fadeIn 1.5s ease forwards;
+    text-align:center;
+    width:90%;
+  }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform:translate(-50%,-30px); }
+    to { opacity:1; transform:translate(-50%,0); }
+  }
+
+  .heart, .bear {
+    position:absolute;
+    pointer-events:none;
+    user-select:none;
+    animation:floatUp linear infinite;
+    z-index:1;
+  }
+
+  @keyframes floatUp {
+    0% { transform:translateY(0) scale(0.9); opacity:0.8; }
+    50% { opacity:1; }
+    100% { transform:translateY(-110vh) scale(1.2); opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <div class="container" id="card">
+    <h1 id="question">Barışalım mı? Özür dilerim 💔</h1>
+    <div class="buttons">
+      <button id="yes">Evet 💗</button>
+      <button id="no">Hayır 😢</button>
+    </div>
+  </div>
+
+  <div id="topText">Yess be aşkım kabul ediceğini biliyodum! 💞 Şimdi 2. sürprizin yolda... 🎁</div>
+
+<script>
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const question = document.getElementById('question');
+const topText = document.getElementById('topText');
+const card = document.getElementById('card');
+let noCount = 0;
+let yesScale = 1;
+
+// 💞 Kalpler
+function createFloatingHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = ['💗','💖','💞','💕','💘','❤️'][Math.floor(Math.random()*6)];
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.bottom = '-5vh';
+  heart.style.fontSize = (Math.random()*20 + 18) + 'px';
+  heart.style.animationDuration = (Math.random()*25 + 30) + 's';
+  document.body.appendChild(heart);
+}
+
+// 🧸 Ayıcıklar
+function createBear(){
+  const bear = document.createElement('div');
+  bear.className='bear';
+  bear.innerHTML='🧸';
+  bear.style.left = Math.random()*100 + 'vw';
+  bear.style.bottom = '-5vh';
+  bear.style.fontSize = (Math.random()*20 + 25) + 'px';
+  bear.style.animationDuration = (Math.random()*25+35)+'s';
+  document.body.appendChild(bear);
+}
+
+// Sürekli üret
+setInterval(createFloatingHeart, 800);
+setInterval(createBear, 6000);
+
+// 💔 Hayır’a tıklanınca
+noBtn.addEventListener('click',()=>{
+  noCount++;
+  yesScale += 0.3;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  if(noCount===1){
+    question.textContent = "Lütfen hadi barışalım 😢";
+  } else if(noCount===2){
+    question.textContent = "Ya barış benle nolurrr 🥺";
+  } else if(noCount===3){
+    question.style.display='none';
+    card.style.background='transparent';
+    card.style.boxShadow='none';
+
+    yesBtn.style.position='relative';
+    yesBtn.style.transform='scale(3)';
+    yesBtn.style.zIndex='20';
+    yesBtn.textContent='EVET 💖';
+    yesBtn.style.marginBottom='60px';
+
+    noBtn.style.position='absolute';
+    noBtn.style.top='50%';
+    noBtn.style.left='50%';
+    noBtn.style.transform='translate(-50%, 180%)';
+    noBtn.style.zIndex='5';
+  }
+
+  if(noCount < 3){
+    const x = (Math.random()*120-60);
+    const y = (Math.random()*60-30);
+    noBtn.style.transform = `translate(${x}px,${y}px)`;
+  }
+});
+
+// 💗 Evet’e basınca final
+yesBtn.addEventListener('click',()=>{
+  topText.style.display='block';
+  yesBtn.disabled = true;
+  yesBtn.style.transition='all 1s ease';
+  yesBtn.style.background='linear-gradient(90deg,#ff5b9a,#ff8fb1)';
+  yesBtn.style.color='white';
+  yesBtn.style.fontSize='24px';
+
+  for(let i=0;i<80;i++) setTimeout(createFloatingHeart,i*100);
+});
+</script>
+</body>
+</html>
